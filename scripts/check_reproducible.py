@@ -33,6 +33,7 @@ OUTPUTS = [
     "data/results_long_2022-primary-precinct-geom-clean.csv",
     "data/omitted_2022-primary-precinct.csv",
     "data/turnout_long.csv",
+    "data/2026-general_final_summary_check.csv",
     "data/boone_county_election_results.xlsx",
     "data/normalized/results_by_current_district.csv",
     "data/normalized/precinct_district_shares.csv",

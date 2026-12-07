@@ -52,6 +52,9 @@ jobs:
           python scripts/add_center1.py
           python scripts/build_workbook.py
 
+      - name: 2026 general precinct data vs the Clerk's final countywide summary
+        run: python scripts/compare_final_summary.py source_pdfs/2026-general-summary-final.docx 2026-GENERAL
+
       - name: Normalize onto today's districts (checks V1-V5)
         run: python scripts/normalize.py
 

@@ -452,7 +452,15 @@ Republican. House 41 and Senate 29 changed little (within 4 points). The
   total with coverage below 1 describes only part of the district.
 - **OCR elections.** 2008 general and 2022 primary rows carry
   `data_quality = ocr_labels_unverified` (see §5).
-- **2026 (primary and general) is provisional** until the county certifies: both reports
-  were printed before certification (the general is the election-night count). Rows carry
-  `provisional = True`; the list is `scripts/provisional.py`.
+- **2026 (primary and general) is provisional** until the county posts final precinct
+  reports: both precinct breakdowns were printed before certification (the general is the
+  election-night count). Rows carry `provisional = True`; the list is `scripts/provisional.py`.
+  For the general, the Clerk has posted a final *countywide* summary (Word file, printed
+  11/13/2026, including provisional ballots). `scripts/compare_final_summary.py` compares it
+  with the sum of our precinct rows for every contest and candidate, and with the countywide
+  ballot counts, and writes `data/2026-general_final_summary_check.csv`; it stops if any
+  contest or candidate cannot be matched. The two agree to within 2 votes per candidate.
+  The precinct rows are deliberately **not** adjusted to the final totals: the summary does
+  not say which precincts the extra ballots came from, and spreading them across precincts
+  would be estimation, which never enters the master.
 - **County council districts** are not included: no map of them is available.

@@ -60,6 +60,21 @@ Grain: one row per **election × precinct**, plus one `COUNTYWIDE` row per elect
 | `flag_core` | Non-blank if the turnout identity failed (describes the mismatch). |
 | `flag_split` | Non-blank if the splits don't sum to `public_count` (e.g. OCR-dropped cells); core turnout is still valid. |
 
+## Check: `data/2026-general_final_summary_check.csv`
+
+Written by `scripts/compare_final_summary.py`. Our 2026 general precinct data (summed) against
+the Clerk's final countywide summary (`source_pdfs/2026-general-summary-final.docx`). One row
+per contest and candidate, then five `(countywide counts)` rows (registered voters; ballots
+cast; by election day, mail, early in person).
+
+| Column | Meaning |
+|---|---|
+| `office`, `party`, `candidate` | As printed (party `R`/`D`/…; township boards' `REP`/`DEM` mapped to `R`/`D`) |
+| `total_ours` | Sum of our precinct rows (election-night precinct breakdown) |
+| `total_final` | The Clerk's final countywide summary |
+| `difference` | `total_final − total_ours` |
+| `status` | `SAME` or `DIFFERS` (the script stops if a row exists in only one source) |
+
 ## Master: `data/omitted_*.csv`
 
 Grain: one row per **contest from a scanned report that was left out** of the master.
